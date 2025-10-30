@@ -1,0 +1,1 @@
+<img src="{{ asset('images/logoAGsinfondo.png') }}" alt="Logo de la I.E." {{ $attributes }}>
