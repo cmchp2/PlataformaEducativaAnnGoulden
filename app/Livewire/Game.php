@@ -33,6 +33,7 @@ class Game extends Component
     public $aiCorrectAnswersCount = 0;
     public $isLoadingAi = false;
     public $showIncreaseDifficultyButton = false; // NUEVA PROPIEDAD
+    public $lastAiQuestionText = null;
 
     // Mensajes de Feedback
     public $message = '';
@@ -211,7 +212,13 @@ class Game extends Component
         $this->currentQuestion = null;
 
         try {
-            $questionData = $this->geminiService->generateMathQuestion($this->topic->name, $this->aiDifficultyLevel, $this->topic->grade_level);
+            // Pasamos la última pregunta generada para fomentar la variedad
+            $questionData = $this->geminiService->generateMathQuestion(
+                $this->topic->name,
+                $this->aiDifficultyLevel,
+                $this->topic->grade_level,
+                $this->lastAiQuestionText
+            );
 
             if (is_array($questionData) && isset($questionData['question']) && isset($questionData['answer'])) {
                 $this->currentQuestion = [
@@ -221,6 +228,8 @@ class Game extends Component
                     'explanation' => $questionData['explanation'] ?? '',
                     'hint' => $questionData['hint'] ?? null,
                 ];
+                // Guardamos el texto de la pregunta actual para la siguiente iteración
+                $this->lastAiQuestionText = $questionData['question'];
             } else {
                 Log::error('La respuesta de GeminiService no es un array válido o le faltan claves.', ['response' => $questionData]);
                 $this->setFallbackQuestion();
@@ -255,6 +264,7 @@ class Game extends Component
         $this->aiDifficultyLevel = 1;
         $this->aiCorrectAnswersCount = 0;
         $this->showIncreaseDifficultyButton = false;
+        $this->lastAiQuestionText = null; // Reiniciar la última pregunta
         $this->resetQuestionState();
     }
 

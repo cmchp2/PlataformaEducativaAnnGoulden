@@ -28,7 +28,7 @@
                         <p class="text-2xl text-gray-700 mb-8">
                             Tu puntuación final es: <span class="font-bold text-blue-600">{{ $score }}</span>
                         </p>
-                        <button wire:click="resetGame" 
+                        <button wire:click="startGame" 
                                 class="w-full sm:w-auto bg-blue-500 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg text-2xl shadow-lg transform hover:scale-105 transition-transform duration-200">
                             Jugar de Nuevo
                         </button>

@@ -32,8 +32,8 @@
         {{-- Message Area --}}
         <div class="flex-grow p-4 overflow-y-auto bg-gray-50">
             <div class="space-y-4">
-                @foreach ($messages as $message)
-                    <div class="flex @if($message['role'] == 'user') justify-end @else justify-start @endif">
+                @foreach ($messages as $index => $message)
+                    <div wire:key="message-{{ $index }}" class="flex @if($message['role'] == 'user') justify-end @else justify-start @endif">
                         <div class="max-w-xs lg:max-w-md px-4 py-3 rounded-2xl
                             @if($message['role'] == 'user')
                                 bg-blue-500 text-white
@@ -78,8 +78,8 @@
                     class="ml-3 bg-blue-500 hover:bg-blue-600 text-white font-bold p-3 rounded-full disabled:bg-blue-300"
                     :disabled="$isLoading"
                 >
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5" />
                     </svg>
                 </button>
             </form>
@@ -90,10 +90,9 @@
     {{-- Open Button (FAB) --}}
     <div x-show="!isOpen" x-transition>
         <button @click="isOpen = true" class="bg-blue-600 text-white p-4 rounded-full shadow-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 20 20" fill="currentColor">
-                <path d="M18 10c0 3.866-3.582 7-8 7a8.94 8.94 0 01-4.302-1.212 1 1 0 00-1.414 1.414A10.93 10.93 0 0010 19c5.523 0 10-4.477 10-10S15.523 1 10 1 0 5.477 0 11a1 1 0 001 1h1a1 1 0 001-1 8 8 0 018-8c4.418 0 8 3.134 8 7z" />
-                <path d="M10 12a2 2 0 110-4 2 2 0 010 4z" />
-            </s_v_g>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 0 1-2.555-.337A5.972 5.972 0 0 1 5.41 20.97a5.969 5.969 0 0 1-.474-.065 4.48 4.48 0 0 0 .978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25Z" />
+            </svg>
         </button>
     </div>
 </div>

@@ -22,6 +22,6 @@ class ViewContent extends Component
         return view('livewire.alumno.view-content', [
             'topic' => $this->topic,
             'content' => $this->content,
-        ]);
+        ])->layout('layouts.app');
     }
 }

@@ -13,7 +13,7 @@ class GeminiService
     public function __construct()
     {
         $this->apiKey = config('services.gemini.api_key');
-        $this->apiUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={$this->apiKey}";
+        $this->apiUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key={$this->apiKey}";
     }
 
     /**
@@ -24,7 +24,7 @@ class GeminiService
      * @param int $gradeLevel (ej. 5)
      * @return array (ej. ['question' => '...', 'answer' => '...'])
      */
-    public function generateMathQuestion(string $topicName, int $difficulty, int $gradeLevel): array
+    public function generateMathQuestion(string $topicName, int $difficulty, int $gradeLevel, ?string $lastQuestionText = null): array
     {
         if (empty($this->apiKey)) {
             return $this->getFallbackError("La clave de API de Gemini no está configurada.");
@@ -48,13 +48,16 @@ La dificultad se define en una escala del 1 al 10:
 
 IMPORTANTE:
 1. Asegúrate de que la complejidad de los números y la variedad de las operaciones se correspondan con el nivel de dificultad solicitado y el grado del alumno.
-2. ¡NO repitas los mismos números u operaciones en preguntas consecutivas! Varía los escenarios y los valores.
+2. ¡DEBES variar los escenarios y los valores numéricos! NO uses los mismos números o una estructura de problema idéntica a la del ejercicio anterior.
 3. Tu respuesta DEBE ser únicamente un objeto JSON, sin texto, comentarios o saltos de línea antes o después.
 4. El formato del JSON debe ser estrictamente:
    {\"question\": \"El texto del problema...\", \"answer\": \"La respuesta puramente numérica...\", \"explanation\": \"Una explicación clara y concisa de cómo resolverlo...\", \"hint\": \"Una pista sutil que guíe al alumno a la respuesta sin revelarla.\"}";
 
-        // 2. Definimos la petición del usuario
+        // 2. Definimos la petición del usuario, incluyendo el problema anterior si existe
         $userPrompt = "Genera un problema de matemáticas sobre el tema '{$topicName}' con un nivel de dificultad '{$difficulty}'.";
+        if ($lastQuestionText) {
+            $userPrompt .= " El problema anterior era: '{$lastQuestionText}'. Por favor, crea uno nuevo que sea sustancialmente diferente, especialmente en los valores numéricos y el escenario.";
+        }
 
         // 3. Preparamos el payload para la API
         $payload = [
@@ -152,7 +155,7 @@ REGLAS ESTRICTAS:
         ];
 
         try {
-            $response = Http::timeout(45)->post($this->apiUrl, $payload);
+            $response = Http::timeout(90)->post($this->apiUrl, $payload);
 
             if (!$response->successful()) {
                 Log::error('Error en la API de Gemini (Chat)', [
