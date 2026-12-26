@@ -73,16 +73,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->name('admin.')
         ->group(function () {
         
+        // Importación masiva de usuarios
+        Route::get('users/import', \App\Livewire\Admin\MassCreateUsers::class)->name('users.import');
+
         // CRUD de Usuarios
         Route::resource('users', UserController::class);
-
-        // Importación masiva de usuarios (temporalmente movida fuera para diagnóstico)
-        // Route::get('users/import', \App\Livewire\Admin\MassCreateUsers::class)->name('users.import');
     });
-
-    // --- RUTA DE PRUEBA (FUERA DEL MIDDLEWARE) ---
-    // Se usa el nombre original para que el botón existente funcione
-    Route::get('admin/users/import', \App\Livewire\Admin\MassCreateUsers::class)->name('admin.users.import');
 
     // --- RUTAS DE GESTIÓN (Admins y Docentes) ---
     Route::group([
