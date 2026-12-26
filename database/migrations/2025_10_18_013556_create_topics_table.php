@@ -13,8 +13,9 @@ return new class extends Migration
     {
         Schema::create('topics', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->string('subject');
+            $table->string('name'); // Ej: "Sumas Básicas", "Restas Llevando"
+            $table->text('description')->nullable(); // Ej: "Sumas de dos dígitos para 1er Grado"
+            $table->unsignedTinyInteger('grade_level'); // Para 1er, 2do, 3er grado, etc.
             $table->timestamps();
         });
     }
