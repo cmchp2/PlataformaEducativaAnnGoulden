@@ -34,9 +34,9 @@ class UserImport implements ToModel, WithHeadingRow, WithValidation
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users,email',
             'password' => 'required|string|min:8',
-            'role' => ['required', 'string', Rule::in(['admin', 'docente', 'alumno', 'super_admin'])],
-            'grade' => 'nullable|string|max:255',
-            'section' => 'nullable|string|max:255',
+            'role' => ['required', 'string', Rule::in([User::ROLE_ADMIN, User::ROLE_DOCENTE, User::ROLE_ALUMNO])],
+            'grade' => ['nullable', 'required_if:role,' . User::ROLE_ALUMNO, 'integer', Rule::in([1, 2, 3, 4, 5, 6])],
+            'section' => ['nullable', 'required_if:role,' . User::ROLE_ALUMNO, 'string', Rule::in(['A', 'B', 'C', 'D', 'E'])],
         ];
     }
 }
